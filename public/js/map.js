@@ -19,6 +19,35 @@ new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
+function pm2ToColor(pm2IntegerLevel) {
+	//"https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf"
+	//good, 0 - 50, #00E400
+	//moderate, 51 - 100, #FFFF00
+	//unhealthy for sensitive groups, 101 - 150, #FF7E00
+	//unhealthy, 151 - 200, #FF0000
+	//very unhealthy, 201 - 300, #99004C
+	//hazardous, 301+, #7E0023
+	if(pm2IntegerLevel >= 0 && pm2IntegerLevel <= 50) {
+		//good
+		return "#00E400";
+	} else if(pm2IntegerLevel >= 51 && pm2IntegerLevel <= 100) {
+		//moderate
+		return "#FFFF00";
+	} else if(pm2IntegerLevel >= 101 && pm2IntegerLevel <= 150) {
+		//unhealthy for sensitive groups
+		return "#FF7E00";
+	} else if(pm2IntegerLevel >= 151 && pm2IntegerLevel <= 200) {
+		//unhealthy
+		return "#FFFF00";
+	} else if(pm2IntegerLevel >= 201 && pm2IntegerLevel <= 300) {
+		//very unhealthy
+		return "#99004C";
+	} else if(pm2IntegerLevel >= 301) {
+		//hazardous
+		return "#7E0023";
+	}
+}
+
 async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) {
 	try {
 		//hourly aggregations
@@ -41,6 +70,7 @@ async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) 
 			throw new Error(`error while fetching: ${response.status}`);
 		}
 		const data = await response.json();
+		console.log(data);
 		console.log(`fetched ${booleanFetchHourlyOtherwiseDaily ? "hourly" : "daily"} open air chicago data.`);
 		console.log(`data length: ${data.length}`);
 		for(var x = 0; x < data.length; ++x) {
@@ -49,9 +79,11 @@ async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) 
 			}
 			const coord = [data.at(x).latitude, data.at(x).longitude];
 			const sensorName = data.at(x).sensor_name;
+			const pm2 = data.at(x).pm2_5concmass24hourmean_raw;
+			const pm2Color = pm2ToColor(pm2);
 			new Circle(coord, {
-				color: 'red',
-				fillColor: '#f03',
+				color: pm2Color,
+				fillColor: pm2Color,
 				fillOpacity: 0.3,
 				radius: 100
 			}).bindPopup(
@@ -80,9 +112,10 @@ async function fetchDataPoints() {
 			}
 			const coord = [parsedData.at(x).split(' ')[0], parsedData.at(x).split(' ')[1]];
 			const pm2 = parsedData.at(x).split(' ')[2];
+			const pm2Color = pm2ToColor(pm2);
 			new Circle(coord, {
-				color: 'cyan',
-				fillColor: '#f03',
+				color: pm2Color,
+				fillColor: pm2Color,
 				fillOpacity: 0.3,
 				radius: 1
 			}).bindPopup(
