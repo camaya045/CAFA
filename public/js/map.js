@@ -46,6 +46,7 @@ function pm2ToColor(pm2IntegerLevel) {
 		//hazardous
 		return "#7E0023";
 	}
+	return "#FFFFFF";
 }
 
 async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) {
@@ -73,13 +74,28 @@ async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) 
 		console.log(data);
 		console.log(`fetched ${booleanFetchHourlyOtherwiseDaily ? "hourly" : "daily"} open air chicago data.`);
 		console.log(`data length: ${data.length}`);
-		for(var x = 0; x < data.length; ++x) {
-			if(data.at(x) === "") {
+
+		var newestSensors = new Map();
+		for(let x = 0; x < data.length; ++x) {
+			const sensorName = data.at(x).sensor_name;
+			const sensorDate = new Date(data.at(x).startofperiod + "Z"); //in UTC
+			if(newestSensors.has(sensorName)) {
+				if(sensorDate > new Date(newestSensors.get(sensorName).startofperiod + "Z")) {
+					newestSensors.set(sensorName, data.at(x));
+				}
+			} else {
+				newestSensors.set(sensorName, data.at(x));
+			}
+		}
+
+		for(const [key, value] of newestSensors) {
+			if(value === "") {
 				continue;
 			}
-			const coord = [data.at(x).latitude, data.at(x).longitude];
-			const sensorName = data.at(x).sensor_name;
-			const pm2 = data.at(x).pm2_5concmass24hourmean_raw;
+			const coord = [value.latitude, value.longitude];
+			const sensorName = value.sensor_name;
+			const sensorDate = value.startofperiod;
+			const pm2 = value.pm2_5concmass24hourmean_raw;
 			const pm2Color = pm2ToColor(pm2);
 			new Circle(coord, {
 				color: pm2Color,
@@ -87,7 +103,7 @@ async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) 
 				fillOpacity: 0.3,
 				radius: 100
 			}).bindPopup(
-				sensorName
+				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2}<br> Sensor Coordinates: ${coord}`
 			).addTo(map);
 		}
 	} catch (error) {
@@ -119,7 +135,7 @@ async function fetchDataPoints() {
 				fillOpacity: 0.3,
 				radius: 1
 			}).bindPopup(
-				pm2
+				`Sensor pm2.5: ${pm2}`
 			).addTo(map);
 		}
 	}).catch(error => console.error('Request failed', error));
