@@ -2,7 +2,8 @@ import {
 	LeafletMap,
 	TileLayer,
 	Circle,
-	Canvas
+	Canvas,
+	LayerGroup
 } from 'leaflet';
 
 // the map code goes here
@@ -14,10 +15,14 @@ const startingZoom = 13;
 const map = new LeafletMap('map', {
 	renderer: new Canvas()
 }).setView(chicagoCenterLoopCoordinates, startingZoom);
+
 new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 	maxZoom: 19,
 	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
+
+const chicagoCircleGroup = new LayerGroup().addTo(map);
+const collectedCircleGroup = new LayerGroup().addTo(map);
 
 function pm2ToColor(pm2IntegerLevel) {
 	//"https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf"
@@ -104,7 +109,7 @@ async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) 
 				radius: 100
 			}).bindPopup(
 				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2}<br> Sensor Coordinates: ${coord}`
-			).addTo(map);
+			).addTo(chicagoCircleGroup);
 		}
 	} catch (error) {
 		console.error("fetchOpenAirChicagoAir() error: ", error);
@@ -136,11 +141,56 @@ async function fetchDataPoints() {
 				radius: 1
 			}).bindPopup(
 				`Sensor pm2.5: ${pm2}`
-			).addTo(map);
+			).addTo(collectedCircleGroup);
 		}
 	}).catch(error => console.error('Request failed', error));
 }
 fetchDataPoints();
+
+//Open Air Chicago Circle Radius Slider:
+const chicagoCircleRadiusSlider = document.getElementById('chicagoCircleRadius');
+const chicagoCircleRadiusValue = document.getElementById('chicagoCircleRadiusValue');
+chicagoCircleRadiusSlider.addEventListener('input', function() {
+	chicagoCircleRadiusValue.textContent = chicagoCircleRadiusSlider.value;
+	chicagoCircleGroup.eachLayer((circle) => {
+		circle.setRadius(chicagoCircleRadiusSlider.value);
+	});
+});
+
+//open Air Chicago Circle show/hide button:
+let chicagoCircleShowHideButtonValue = true;
+const chicagoCircleShowHideButton = document.getElementById('chicagoCircleShowHideButton');
+chicagoCircleShowHideButton.addEventListener('click', function() {
+	if(chicagoCircleShowHideButtonValue) {
+		chicagoCircleGroup.remove();
+	} else {
+		chicagoCircleGroup.addTo(map);
+	}
+	chicagoCircleShowHideButtonValue = !chicagoCircleShowHideButtonValue;
+});
+
+//Collected Data Circle Radius Slider:
+const collectedCircleRadiusSlider = document.getElementById('collectedCircleRadius');
+const collectedCircleRadiusValue = document.getElementById('collectedCircleRadiusValue');
+collectedCircleRadiusSlider.addEventListener('input', function() {
+	collectedCircleRadiusValue.textContent = collectedCircleRadiusSlider.value;
+	collectedCircleGroup.eachLayer((circle) => {
+		circle.setRadius(collectedCircleRadiusSlider.value);
+	});
+});
+
+//Collected Data Circle show/hide button:
+let collectedCircleShowHideButtonValue = true;
+const collectedCircleShowHideButton = document.getElementById('collectedCircleShowHideButton');
+collectedCircleShowHideButton.addEventListener('click', function() {
+	if(collectedCircleShowHideButtonValue) {
+		collectedCircleGroup.remove();
+	} else {
+		collectedCircleGroup.addTo(map);
+	}
+	collectedCircleShowHideButtonValue = !collectedCircleShowHideButtonValue;
+});
+
 
 //webserial button:
 const webserialButton = document.getElementById('webserial');

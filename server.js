@@ -8,13 +8,13 @@ app.use(express.json())
 // Serve everything inside "public" as static assets
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Redirecting landing page to main.html
+// Redirecting landing page to map.html
 var totalVisitsSinceBoot = 0;
 app.get('/', async (req, res) => {
 	const visitorIp = req.ip;
 	console.log(`visitor: ${visitorIp}`);
     console.log(`totalVisitsSinceBoot: ${++totalVisitsSinceBoot}`);
-    return res.sendFile(path.join(__dirname, 'public', 'main.html'));
+    return res.sendFile(path.join(__dirname, 'public', 'map.html'));
 });
 
 app.get('/dataPoints', async (req, res) => {
