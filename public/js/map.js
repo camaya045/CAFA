@@ -21,8 +21,13 @@ new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
-const chicagoCircleGroup = new LayerGroup().addTo(map);
 const collectedCircleGroup = new LayerGroup().addTo(map);
+const pm2_5concmass24hourmean_rawCircleGroup = new LayerGroup().addTo(map);
+const pm2_5concmass24hourmean_valueCircleGroup = new LayerGroup().addTo(map);
+const pm2_5concmass24hourmeanuCircleGroup = new LayerGroup().addTo(map);
+const pm2_5concmass24hourmeanu_1CircleGroup = new LayerGroup().addTo(map);
+const pm2_5concnum24hourmean_rawCircleGroup = new LayerGroup().addTo(map);
+const pm2_5concnum24hourmean_valueCircleGroup = new LayerGroup().addTo(map);
 
 function pm2ToColor(pm2IntegerLevel) {
 	//"https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf"
@@ -100,16 +105,79 @@ async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) 
 			const coord = [value.latitude, value.longitude];
 			const sensorName = value.sensor_name;
 			const sensorDate = value.startofperiod;
-			const pm2 = value.pm2_5concmass24hourmean_raw;
-			const pm2Color = pm2ToColor(pm2);
+
+			const pm2_5concmass24hourmean_raw = value.pm2_5concmass24hourmean_raw;
+			const pm2_5concmass24hourmean_value = value.pm2_5concmass24hourmean_value;
+			const pm2_5concmass24hourmeanu = value.pm2_5concmass24hourmeanu;
+			const pm2_5concmass24hourmeanu_1 = value.pm2_5concmass24hourmeanu_1;
+			const pm2_5concnum24hourmean_raw = value.pm2_5concnum24hourmean_raw;
+			const pm2_5concnum24hourmean_value = value.pm2_5concnum24hourmean_value;
+
+			const pm2_5concmass24hourmean_rawColor = pm2ToColor(pm2_5concmass24hourmean_raw);
+			const pm2_5concmass24hourmean_valueColor = pm2ToColor(pm2_5concmass24hourmean_value);
+			const pm2_5concmass24hourmeanuColor = pm2ToColor(pm2_5concmass24hourmeanu);
+			const pm2_5concmass24hourmeanu_1Color = pm2ToColor(pm2_5concmass24hourmeanu_1);
+			const pm2_5concnum24hourmean_rawColor = pm2ToColor(pm2_5concnum24hourmean_raw);
+			const pm2_5concnum24hourmean_valueColor = pm2ToColor(pm2_5concnum24hourmean_value);
+
 			new Circle(coord, {
-				color: pm2Color,
-				fillColor: pm2Color,
+				color: pm2_5concmass24hourmean_rawColor,
+				fillColor: pm2_5concmass24hourmean_rawColor,
 				fillOpacity: 0.3,
 				radius: 100
 			}).bindPopup(
-				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2}<br> Sensor Coordinates: ${coord}`
-			).addTo(chicagoCircleGroup);
+				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2_5concmass24hourmean_raw}<br> Sensor Coordinates: ${coord}`
+			).addTo(pm2_5concmass24hourmean_rawCircleGroup);
+
+			new Circle(coord, {
+				color: pm2_5concmass24hourmean_valueColor,
+				fillColor: pm2_5concmass24hourmean_valueColor,
+				fillOpacity: 0.3,
+				radius: 100
+			}).bindPopup(
+				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2_5concmass24hourmean_value}<br> Sensor Coordinates: ${coord}`
+			).addTo(pm2_5concmass24hourmean_valueCircleGroup);
+			pm2_5concmass24hourmean_valueCircleGroup.remove();
+
+			new Circle(coord, {
+				color: pm2_5concmass24hourmeanuColor,
+				fillColor: pm2_5concmass24hourmeanuColor,
+				fillOpacity: 0.3,
+				radius: 100
+			}).bindPopup(
+				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2_5concmass24hourmeanu}<br> Sensor Coordinates: ${coord}`
+			).addTo(pm2_5concmass24hourmeanuCircleGroup);
+			pm2_5concmass24hourmeanuCircleGroup.remove();
+
+			new Circle(coord, {
+				color: pm2_5concmass24hourmeanu_1Color,
+				fillColor: pm2_5concmass24hourmeanu_1Color,
+				fillOpacity: 0.3,
+				radius: 100
+			}).bindPopup(
+				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2_5concmass24hourmeanu_1}<br> Sensor Coordinates: ${coord}`
+			).addTo(pm2_5concmass24hourmeanu_1CircleGroup);
+			pm2_5concmass24hourmeanu_1CircleGroup.remove();
+
+			new Circle(coord, {
+				color: pm2_5concnum24hourmean_rawColor,
+				fillColor: pm2_5concnum24hourmean_rawColor,
+				fillOpacity: 0.3,
+				radius: 100
+			}).bindPopup(
+				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2_5concnum24hourmean_raw}<br> Sensor Coordinates: ${coord}`
+			).addTo(pm2_5concnum24hourmean_rawCircleGroup);
+			pm2_5concnum24hourmean_rawCircleGroup.remove();
+
+			new Circle(coord, {
+				color: pm2_5concnum24hourmean_valueColor,
+				fillColor: pm2_5concnum24hourmean_valueColor,
+				fillOpacity: 0.3,
+				radius: 100
+			}).bindPopup(
+				`Sensor Name: ${sensorName}<br>Sensor Date: ${sensorDate}<br>Sensor pm2.5: ${pm2_5concnum24hourmean_value}<br> Sensor Coordinates: ${coord}`
+			).addTo(pm2_5concnum24hourmean_valueCircleGroup);
+			pm2_5concnum24hourmean_valueCircleGroup.remove();
 		}
 	} catch (error) {
 		console.error("fetchOpenAirChicagoAir() error: ", error);
@@ -157,16 +225,60 @@ chicagoCircleRadiusSlider.addEventListener('input', function() {
 	});
 });
 
-//open Air Chicago Circle show/hide button:
-let chicagoCircleShowHideButtonValue = true;
-const chicagoCircleShowHideButton = document.getElementById('chicagoCircleShowHideButton');
-chicagoCircleShowHideButton.addEventListener('click', function() {
-	if(chicagoCircleShowHideButtonValue) {
-		chicagoCircleGroup.remove();
-	} else {
-		chicagoCircleGroup.addTo(map);
-	}
-	chicagoCircleShowHideButtonValue = !chicagoCircleShowHideButtonValue;
+//open Air Chicago Circle show/hide buttons:
+const pm2_5concmass24hourmean_rawShowHideButton = document.getElementById('pm2_5concmass24hourmean_rawShowHideButton');
+const pm2_5concmass24hourmean_valueShowHideButton = document.getElementById('pm2_5concmass24hourmean_valueShowHideButton')
+const pm2_5concmass24hourmeanuShowHideButton = document.getElementById('pm2_5concmass24hourmeanuShowHideButton')
+const pm2_5concmass24hourmeanu_1ShowHideButton = document.getElementById('pm2_5concmass24hourmeanu_1ShowHideButton')
+const pm2_5concnum24hourmean_rawShowHideButton = document.getElementById('pm2_5concnum24hourmean_rawShowHideButton')
+const pm2_5concnum24hourmean_valueShowHideButton = document.getElementById('pm2_5concnum24hourmean_valueShowHideButton')
+pm2_5concmass24hourmean_rawShowHideButton.addEventListener('click', function() {
+	pm2_5concmass24hourmean_rawCircleGroup.addTo(map);
+	pm2_5concmass24hourmean_valueCircleGroup.remove();
+	pm2_5concmass24hourmeanuCircleGroup.remove();
+	pm2_5concmass24hourmeanu_1CircleGroup.remove();
+	pm2_5concnum24hourmean_rawCircleGroup.remove();
+	pm2_5concnum24hourmean_valueCircleGroup.remove();
+});
+pm2_5concmass24hourmean_valueShowHideButton.addEventListener('click', function() {
+	pm2_5concmass24hourmean_rawCircleGroup.remove();;
+	pm2_5concmass24hourmean_valueCircleGroup.addTo(map);
+	pm2_5concmass24hourmeanuCircleGroup.remove();
+	pm2_5concmass24hourmeanu_1CircleGroup.remove();
+	pm2_5concnum24hourmean_rawCircleGroup.remove();
+	pm2_5concnum24hourmean_valueCircleGroup.remove();
+});
+pm2_5concmass24hourmeanuShowHideButton.addEventListener('click', function() {
+	pm2_5concmass24hourmean_rawCircleGroup.remove();
+	pm2_5concmass24hourmean_valueCircleGroup.remove();
+	pm2_5concmass24hourmeanuCircleGroup.addTo(map);
+	pm2_5concmass24hourmeanu_1CircleGroup.remove();
+	pm2_5concnum24hourmean_rawCircleGroup.remove();
+	pm2_5concnum24hourmean_valueCircleGroup.remove();
+});
+pm2_5concmass24hourmeanu_1ShowHideButton.addEventListener('click', function() {
+	pm2_5concmass24hourmean_rawCircleGroup.remove();
+	pm2_5concmass24hourmean_valueCircleGroup.remove();
+	pm2_5concmass24hourmeanuCircleGroup.remove();
+	pm2_5concmass24hourmeanu_1CircleGroup.addTo(map);
+	pm2_5concnum24hourmean_rawCircleGroup.remove();
+	pm2_5concnum24hourmean_valueCircleGroup.remove();
+});
+pm2_5concnum24hourmean_rawShowHideButton.addEventListener('click', function() {
+	pm2_5concmass24hourmean_rawCircleGroup.remove();
+	pm2_5concmass24hourmean_valueCircleGroup.remove();
+	pm2_5concmass24hourmeanuCircleGroup.remove();
+	pm2_5concmass24hourmeanu_1CircleGroup.remove();
+	pm2_5concnum24hourmean_rawCircleGroup.addTo(map);
+	pm2_5concnum24hourmean_valueCircleGroup.remove();
+});
+pm2_5concnum24hourmean_valueShowHideButton.addEventListener('click', function() {
+	pm2_5concmass24hourmean_rawCircleGroup.remove();
+	pm2_5concmass24hourmean_valueCircleGroup.remove();
+	pm2_5concmass24hourmeanuCircleGroup.remove();
+	pm2_5concmass24hourmeanu_1CircleGroup.remove();
+	pm2_5concnum24hourmean_rawCircleGroup.remove();
+	pm2_5concnum24hourmean_valueCircleGroup.addTo(map);
 });
 
 //Collected Data Circle Radius Slider:
