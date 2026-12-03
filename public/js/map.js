@@ -219,10 +219,13 @@ fetchDataPoints();
 const chicagoCircleRadiusSlider = document.getElementById('chicagoCircleRadius');
 const chicagoCircleRadiusValue = document.getElementById('chicagoCircleRadiusValue');
 chicagoCircleRadiusSlider.addEventListener('input', function() {
-	chicagoCircleRadiusValue.textContent = chicagoCircleRadiusSlider.value;
-	chicagoCircleGroup.eachLayer((circle) => {
-		circle.setRadius(chicagoCircleRadiusSlider.value);
-	});
+	chicagoCircleRadiusValue.textContent
+	pm2_5concmass24hourmean_rawCircleGroup.eachLayer((circle) => { circle.setRadius(chicagoCircleRadiusSlider.value); });
+	pm2_5concmass24hourmean_valueCircleGroup.eachLayer((circle) => { circle.setRadius(chicagoCircleRadiusSlider.value); });
+	pm2_5concmass24hourmeanuCircleGroup.eachLayer((circle) => { circle.setRadius(chicagoCircleRadiusSlider.value); });
+	pm2_5concmass24hourmeanu_1CircleGroup.eachLayer((circle) => { circle.setRadius(chicagoCircleRadiusSlider.value); });
+	pm2_5concnum24hourmean_rawCircleGroup.eachLayer((circle) => { circle.setRadius(chicagoCircleRadiusSlider.value); });
+	pm2_5concnum24hourmean_valueCircleGroup.eachLayer((circle) => { circle.setRadius(chicagoCircleRadiusSlider.value); });
 });
 
 //open Air Chicago Circle show/hide buttons:
