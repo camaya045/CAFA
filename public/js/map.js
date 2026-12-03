@@ -68,7 +68,7 @@ async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) 
 		//"https://data.cityofchicago.org/Health-Human-Services/Open-Air-Chicago-Day-Aggregations/rtmx-vkjr/about_data"
 		const dailyLink = "https://data.cityofchicago.org/resource/rtmx-vkjr.json";
 
-		var endpoint = "";
+		let endpoint = "";
 		if(booleanFetchHourlyOtherwiseDaily) {
 			endpoint = hourlyLink;
 		} else
@@ -85,7 +85,7 @@ async function fetchOpenAirChicagoData(booleanFetchHourlyOtherwiseDaily = true) 
 		console.log(`fetched ${booleanFetchHourlyOtherwiseDaily ? "hourly" : "daily"} open air chicago data.`);
 		console.log(`data length: ${data.length}`);
 
-		var newestSensors = new Map();
+		let newestSensors = new Map();
 		for(let x = 0; x < data.length; ++x) {
 			const sensorName = data.at(x).sensor_name;
 			const sensorDate = new Date(data.at(x).startofperiod + "Z"); //in UTC
@@ -195,7 +195,7 @@ async function fetchDataPoints() {
 	}).then(data => {
 		const parsedData = data.split('\n');
 		console.log(parsedData);
-		for(var x = 0; x < parsedData.length; ++x) {
+		for(let x = 0; x < parsedData.length; ++x) {
 			if(parsedData.at(x) === "") {
 				continue;
 			}
@@ -233,6 +233,7 @@ const pm2_5concmass24hourmeanu_1ShowHideButton = document.getElementById('pm2_5c
 const pm2_5concnum24hourmean_rawShowHideButton = document.getElementById('pm2_5concnum24hourmean_rawShowHideButton')
 const pm2_5concnum24hourmean_valueShowHideButton = document.getElementById('pm2_5concnum24hourmean_valueShowHideButton')
 let previouslyShownPm2ChicagoCircleGroupRef = pm2_5concmass24hourmean_rawCircleGroup;
+let chicagoCircleShowHideButtonValue = true;
 pm2_5concmass24hourmean_rawShowHideButton.addEventListener('click', function() {
 	pm2_5concmass24hourmean_rawCircleGroup.addTo(map);
 	previouslyShownPm2ChicagoCircleGroupRef = pm2_5concmass24hourmean_rawCircleGroup;
@@ -241,6 +242,7 @@ pm2_5concmass24hourmean_rawShowHideButton.addEventListener('click', function() {
 	pm2_5concmass24hourmeanu_1CircleGroup.remove();
 	pm2_5concnum24hourmean_rawCircleGroup.remove();
 	pm2_5concnum24hourmean_valueCircleGroup.remove();
+	chicagoCircleShowHideButtonValue = true;
 });
 pm2_5concmass24hourmean_valueShowHideButton.addEventListener('click', function() {
 	pm2_5concmass24hourmean_rawCircleGroup.remove();
@@ -250,6 +252,7 @@ pm2_5concmass24hourmean_valueShowHideButton.addEventListener('click', function()
 	pm2_5concmass24hourmeanu_1CircleGroup.remove();
 	pm2_5concnum24hourmean_rawCircleGroup.remove();
 	pm2_5concnum24hourmean_valueCircleGroup.remove();
+	chicagoCircleShowHideButtonValue = true;
 });
 pm2_5concmass24hourmeanuShowHideButton.addEventListener('click', function() {
 	pm2_5concmass24hourmean_rawCircleGroup.remove();
@@ -259,6 +262,7 @@ pm2_5concmass24hourmeanuShowHideButton.addEventListener('click', function() {
 	pm2_5concmass24hourmeanu_1CircleGroup.remove();
 	pm2_5concnum24hourmean_rawCircleGroup.remove();
 	pm2_5concnum24hourmean_valueCircleGroup.remove();
+	chicagoCircleShowHideButtonValue = true;
 });
 pm2_5concmass24hourmeanu_1ShowHideButton.addEventListener('click', function() {
 	pm2_5concmass24hourmean_rawCircleGroup.remove();
@@ -268,6 +272,7 @@ pm2_5concmass24hourmeanu_1ShowHideButton.addEventListener('click', function() {
 	previouslyShownPm2ChicagoCircleGroupRef = pm2_5concmass24hourmeanu_1CircleGroup;
 	pm2_5concnum24hourmean_rawCircleGroup.remove();
 	pm2_5concnum24hourmean_valueCircleGroup.remove();
+	chicagoCircleShowHideButtonValue = true;
 });
 pm2_5concnum24hourmean_rawShowHideButton.addEventListener('click', function() {
 	pm2_5concmass24hourmean_rawCircleGroup.remove();
@@ -277,6 +282,7 @@ pm2_5concnum24hourmean_rawShowHideButton.addEventListener('click', function() {
 	pm2_5concnum24hourmean_rawCircleGroup.addTo(map);
 	previouslyShownPm2ChicagoCircleGroupRef = pm2_5concnum24hourmean_rawCircleGroup;
 	pm2_5concnum24hourmean_valueCircleGroup.remove();
+	chicagoCircleShowHideButtonValue = true;
 });
 pm2_5concnum24hourmean_valueShowHideButton.addEventListener('click', function() {
 	pm2_5concmass24hourmean_rawCircleGroup.remove();
@@ -286,9 +292,8 @@ pm2_5concnum24hourmean_valueShowHideButton.addEventListener('click', function() 
 	pm2_5concnum24hourmean_rawCircleGroup.remove();
 	pm2_5concnum24hourmean_valueCircleGroup.addTo(map);
 	previouslyShownPm2ChicagoCircleGroupRef = pm2_5concnum24hourmean_valueCircleGroup;
+	chicagoCircleShowHideButtonValue = true;
 });
-
-let chicagoCircleShowHideButtonValue = true;
 const chicagoCircleShowHideButton = document.getElementById('chicagoCircleShowHideButton');
 chicagoCircleShowHideButton.addEventListener('click', function() {
 	if(chicagoCircleShowHideButtonValue) {
