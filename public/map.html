@@ -8,20 +8,29 @@
 	<script type="importmap">
 		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.2/dist/leaflet.js"}}
 	</script>
+	<link rel="stylesheet" href="css/map.css">
 </head>
 <body>
 	<div id="map" style="height: 90dvh"></div>
 	<script type="module" src="js/map.js"></script>
 </body>
 <body>
-	<button type="button" id="chicagoCircleShowHideButton">show/hide</button>
 	<label for="chicagoCircleRadius">Open Air Chicago Circle Radius: <span id="chicagoCircleRadiusValue">100</span></label>
+	<br>
 	<input type="range" id="chicagoCircleRadius" name="chicagoCircleRadius" min="100" max="500" value="100" step="1">
 	<br>
-	<button type="button" id="collectedCircleShowHideButton">show/hide</button>
+	<button type="button" id="chicagoCircleShowHideButton">show/hide</button>
+	<br>
+	<br>
+
 	<label for="collectedCircleRadius">Collected Data Circle Radius: <span id="collectedCircleRadiusValue">1</span></label>
+	<br>
 	<input type="range" id="collectedCircleRadius" name="collectedCircleRadius" min="1" max="500" value="1" step="1">
 	<br>
+	<button type="button" id="collectedCircleShowHideButton">show/hide</button>
+	<br>
+	<br>
+
 	<button type="button" id="webserial">goto webserial app</button>
 </body>
 </html>
