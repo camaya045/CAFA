@@ -21,6 +21,7 @@ new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
+const ctaBusCircleGroup = new LayerGroup().addTo(map);
 const collectedCircleGroup = new LayerGroup().addTo(map);
 const pm2_5concmass24hourmean_rawCircleGroup = new LayerGroup().addTo(map);
 const pm2_5concmass24hourmean_valueCircleGroup = new LayerGroup().addTo(map);
@@ -330,10 +331,42 @@ collectedCircleShowHideButton.addEventListener('click', function() {
 	collectedCircleShowHideButtonValue = !collectedCircleShowHideButtonValue;
 });
 
-
 //webserial button:
 const webserialButton = document.getElementById('webserial');
 webserialButton.addEventListener("click", function() {
 	const baseurl = `${window.location.origin}`;
 	window.location.href = `${baseurl}/webserial.html`;
 });
+
+async function displayCtaBusData() {
+	ctaBusCircleGroup.clearLayers();
+	console.log('displayCtaBusData()...');
+	fetch('/ctaBusData').then(response => {
+		if (!response.ok) {
+		  throw new Error(`HTTP error! Status: ${response.status}`);
+		}
+		return response.json();
+	}).then(data => {
+		for(let x = 0; x < data.length; ++x) {
+			const bus = data[x];
+			const busInfo = `lat: ${bus.lat}\nlon: ${bus.lon}\nvid: ${bus.vid}`
+			const coord = [bus.lat, bus.lon];
+			const pm2 = null;
+			//const pm2Color = pm2ToColor(pm2);
+			const pm2Color = '#000000';
+			new Circle(coord, {
+				color: pm2Color,
+				fillColor: pm2Color,
+				fillOpacity: 0.3,
+				radius: 10
+			}).bindPopup(
+				busInfo
+			).addTo(ctaBusCircleGroup);
+		}
+	})
+	.catch(error => console.error('Request failed', error))
+	.finally(() => {
+		setTimeout(displayCtaBusData, 15000);
+	});
+}
+displayCtaBusData();
