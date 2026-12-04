@@ -338,6 +338,18 @@ webserialButton.addEventListener("click", function() {
 	window.location.href = `${baseurl}/webserial.html`;
 });
 
+//cta buses show/hide button:
+const ctaCircleShowHideButton = document.getElementById('ctaCircleShowHideButton');
+let ctaCircleShowHideButtonValue = true;
+ctaCircleShowHideButton.addEventListener('click', function() {
+	if(ctaCircleShowHideButtonValue) {
+		ctaBusCircleGroup.remove();
+	} else {
+		ctaBusCircleGroup.addTo(map);
+	}
+	ctaCircleShowHideButtonValue = !ctaCircleShowHideButtonValue;
+});
+
 async function displayCtaBusData() {
 	ctaBusCircleGroup.clearLayers();
 	console.log('displayCtaBusData()...');
